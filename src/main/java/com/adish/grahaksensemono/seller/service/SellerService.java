@@ -19,4 +19,10 @@ public interface SellerService{
 
     boolean deleteSellerById(SellerDeleteRequestDto deleteRequestDto);
 
+    /// seller verification
+    boolean verificationStatusUpdateSeller(long adminId, long userSellerId);
+
+    /// seller block / unblock
+    boolean statusUpdateSeller(long adminId, long userSellerId);
+
 }

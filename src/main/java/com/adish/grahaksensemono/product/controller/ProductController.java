@@ -10,6 +10,7 @@ import com.adish.grahaksensemono.product.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,6 +29,7 @@ public class ProductController {
     }
 
     @PostMapping("/create")
+    @PreAuthorize("@userSecurity.isSellerActive(authentication) and @userSecurity.isSellerVerified(authentication)")
     public ResponseEntity<ProductResponseDto> createProduct(@RequestBody ProductRequestDto productRequestDto){
 
         ProductResponseDto product = productService.createProduct(productRequestDto);
@@ -60,6 +62,7 @@ public class ProductController {
     }
 
     @PutMapping("/update")
+    @PreAuthorize("@userSecurity.isSellerActive(authentication) and @userSecurity.isSellerVerified(authentication)")
     public ResponseEntity<ProductResponseDto> updateProduct(@RequestBody UpdateProductRequestDto productRequestDto){
         ProductResponseDto productResponseDto = productService.updateProduct(productRequestDto);
         if(productResponseDto != null){
@@ -71,6 +74,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{productId}")
+    @PreAuthorize("@userSecurity.isSellerActive(authentication) and @userSecurity.isSellerVerified(authentication)")
     public ResponseEntity<?> deleteById(@PathVariable("productId") Long productId){
         boolean deleted = productService.deleteProductById(productId);
         if(deleted){
@@ -84,12 +88,12 @@ public class ProductController {
 
     // CREATE step 1: get a signed upload URL (used for new upload AND for replacing an image)
     @PostMapping("/upload-url")
+    @PreAuthorize("@userSecurity.isSellerActive(authentication) and @userSecurity.isSellerVerified(authentication)")
     public ResponseEntity<UploadUrlResponseDto> uploadUrl(@Valid @RequestBody UploadUrlRequestDto request) {
         return ResponseEntity.ok(s3FileService.createUploadUrl(request));
     }
 
-    // DELETE
-    @DeleteMapping
+    // DELETE only for admin/testing purpose
     public ResponseEntity<Void> delete(@RequestParam String key) {
         s3FileService.delete(key);
         return ResponseEntity.noContent().build();

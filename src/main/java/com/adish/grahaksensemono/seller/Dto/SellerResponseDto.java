@@ -17,6 +17,7 @@ public class SellerResponseDto {
     private String businessAddress;
     private String businessPhone;
     private boolean status;
+    private boolean varify;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 

@@ -19,20 +19,22 @@ public interface AdminServices {
     List<CartResponseDto> getAllCarts();
 
     /// user block / unblock
-    boolean statusUpdateUser(long userId);
+    boolean statusUpdateUser(long adminId , long userId);
 
 
     /// product related things
     boolean productImageUpdate();
 
+    boolean adminDiscountOnProduct(long adminId);
+
 
     /// seller verification
-    boolean verificationStatusUpdateSeller(long userSellerId);
+    boolean verificationStatusUpdateSeller(long adminId, long userSellerId);
 
     /// seller block / unblock
-    boolean statusUpdateSeller(long userSellerId);
+    boolean statusUpdateSeller(long adminId, long userSellerId);
 
 
     /// make admin
-    boolean makeAdmin(long userId);
+    boolean makeAdmin(long adminId, long userId);
 }

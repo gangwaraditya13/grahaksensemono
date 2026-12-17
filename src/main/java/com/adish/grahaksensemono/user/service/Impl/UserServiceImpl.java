@@ -243,4 +243,29 @@ public class UserServiceImpl implements UserService {
         userByUserId.getRoles().add(Role.ANALYST);
         userRepository.save(userByUserId);
     }
+
+    @Override
+    public boolean statusUpdateUser(long adminId,long userId) {
+        if (userRepository.existsById(userId)
+                && userRepository.findById(adminId).orElseThrow().getRoles().contains(Role.ADMIN)) {
+            User user = userRepository.findById(userId).orElseThrow();
+            if(user.isStatus()){
+                user.setStatus(false);
+            }else{
+                user.setStatus(true);
+            }
+            userRepository.save(user);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean userIsAdmin(long adminId) {
+        if(userRepository.existsById(adminId)
+                && userRepository.findById(adminId).orElseThrow().getRoles().contains(Role.ADMIN))
+            return true;
+
+        return false;
+    }
 }

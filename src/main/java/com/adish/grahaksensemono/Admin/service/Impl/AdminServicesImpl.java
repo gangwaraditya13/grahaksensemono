@@ -60,27 +60,33 @@ public class AdminServicesImpl implements AdminServices {
 
 
     @Override
-    public boolean statusUpdateUser(long userId) {
-        return false;
+    public boolean statusUpdateUser(long adminId, long userId) {
+        return userService.statusUpdateUser(adminId, userId);
     }
 
+    ///add is security needed for 18+ age category
     @Override
     public boolean productImageUpdate() {
         return false;
     }
 
     @Override
-    public boolean verificationStatusUpdateSeller(long userSellerId) {
+    public boolean adminDiscountOnProduct(long adminId) {
         return false;
     }
 
     @Override
-    public boolean statusUpdateSeller(long userSellerId) {
-        return false;
+    public boolean verificationStatusUpdateSeller(long adminId, long userSellerId) {
+        return sellerService.verificationStatusUpdateSeller(adminId, userSellerId);
     }
 
     @Override
-    public boolean makeAdmin(long userId) {
+    public boolean statusUpdateSeller(long adminId, long userSellerId) {
+        return sellerService.statusUpdateSeller(adminId, userSellerId);
+    }
+
+    @Override
+    public boolean makeAdmin(long adminId, long userId) {
         return false;
     }
 }

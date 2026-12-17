@@ -33,4 +33,9 @@ public interface UserService {
     void forgetPassword(ForgotPasswordRequestDto forgotPasswordRequestDto);
 
     void resetPassword(ResetPasswordRequestDto resetPasswordRequestDto);
+
+    // admin related method
+    boolean statusUpdateUser(long adminId, long userId);
+
+    boolean userIsAdmin(long adminId);
 }

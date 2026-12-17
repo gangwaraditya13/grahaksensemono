@@ -13,6 +13,7 @@ public class SellerMapper {
         Seller seller = new Seller();
         seller.setUserId(sellerRequestDto.getUserId());
         seller.setStatus(false);
+        seller.setVerify(false);
         seller.setBusinessAddress(sellerRequestDto.getBusinessAddress());
         seller.setCompanyName(sellerRequestDto.getCompanyName());
         seller.setBusinessPhone(sellerRequestDto.getBusinessPhone());
@@ -26,6 +27,7 @@ public class SellerMapper {
         SellerResponseDto sellerResponseDto = new SellerResponseDto();
         sellerResponseDto.setId(seller.getId());
         sellerResponseDto.setStatus(seller.isStatus());
+        sellerResponseDto.setVarify(seller.isVerify());
         sellerResponseDto.setCompanyName(seller.getCompanyName());
         sellerResponseDto.setBusinessAddress(seller.getBusinessAddress());
         sellerResponseDto.setBusinessPhone(seller.getBusinessPhone());

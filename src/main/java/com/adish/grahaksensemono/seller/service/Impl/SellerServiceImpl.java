@@ -130,4 +130,28 @@ public class SellerServiceImpl implements SellerService {
         }
         return false;
     }
+
+    @Override
+    public boolean verificationStatusUpdateSeller(long adminId, long userSellerId) {
+        if( sellerRepository.existsById(userSellerId)
+                && userService.userIsAdmin(adminId)){
+            Seller seller = sellerRepository.findById(userSellerId).orElseThrow();
+            seller.setVerify(!seller.isVerify());
+            sellerRepository.save(seller);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean statusUpdateSeller(long adminId, long userSellerId) {
+        if( sellerRepository.existsById(userSellerId)
+                && userService.userIsAdmin(adminId)){
+            Seller seller = sellerRepository.findById(userSellerId).orElseThrow();
+            seller.setStatus(!seller.isStatus());
+            sellerRepository.save(seller);
+            return true;
+        }
+        return false;
+    }
 }

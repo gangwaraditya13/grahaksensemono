@@ -12,6 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 public class UpdateProductRequestDto {
     private Long id;
+    private Long sellerId;
     private String productName;
     private String productDescription;
     private BigDecimal price;

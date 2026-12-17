@@ -51,55 +51,60 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponseDto updateProduct(UpdateProductRequestDto dto) {
         Product product = productRepository.findById(dto.getId()).orElse(null);
         if (product == null) return null;
+        if(product.getSellerId().equals(dto.getSellerId())){
 
-        boolean changed = false;
+            boolean changed = false;
 
-        if (dto.getProductName() != null && !dto.getProductName().isBlank()
-                && !dto.getProductName().trim().equals(product.getProductName())) {
-            product.setProductName(dto.getProductName().trim());
-            changed = true;
+            if (dto.getProductName() != null && !dto.getProductName().isBlank()
+                    && !dto.getProductName().trim().equals(product.getProductName())) {
+                product.setProductName(dto.getProductName().trim());
+                changed = true;
+            }
+
+            if (dto.getProductDescription() != null && !dto.getProductDescription().isBlank()
+                    && !dto.getProductDescription().trim().equals(product.getProductDescription())) {
+                product.setProductDescription(dto.getProductDescription().trim());
+                changed = true;
+            }
+
+            if (dto.getPrice() != null && dto.getPrice().compareTo(BigDecimal.ZERO) > 0
+                    && dto.getPrice().compareTo(product.getPrice()) != 0) {
+                product.setPrice(dto.getPrice());
+                changed = true;
+            }
+
+            if (dto.getDiscount() != null && dto.getDiscount().compareTo(BigDecimal.ZERO) >= 0
+                    && (product.getDiscount() == null || dto.getDiscount().compareTo(product.getDiscount()) != 0)) {
+                product.setDiscount(dto.getDiscount());
+                changed = true;
+            }
+
+            List<String> removedKeys = List.of();
+            if (dto.getImageKeys() != null) {
+                List<ImageData> old = new ArrayList<>(product.getImages());
+                List<ImageData> updated = syncImages(dto.getImageKeys(), old);
+
+                Set<String> keep = updated.stream().map(ImageData::getImageKey).collect(Collectors.toSet());
+                removedKeys = old.stream()
+                        .map(ImageData::getImageKey)
+                        .filter(k -> !keep.contains(k))
+                        .toList();
+
+                product.getImages().clear();
+                product.getImages().addAll(updated);
+                changed = true;
+            }
+
+            if (changed) {
+                product.setUpdatedAt(LocalDateTime.now());
+                productRepository.save(product);
+                deleteFromS3AfterCommit(removedKeys);
+            }
+            return toResponse(product);
         }
-
-        if (dto.getProductDescription() != null && !dto.getProductDescription().isBlank()
-                && !dto.getProductDescription().trim().equals(product.getProductDescription())) {
-            product.setProductDescription(dto.getProductDescription().trim());
-            changed = true;
+        else{
+            return null;
         }
-
-        if (dto.getPrice() != null && dto.getPrice().compareTo(BigDecimal.ZERO) > 0
-                && dto.getPrice().compareTo(product.getPrice()) != 0) {
-            product.setPrice(dto.getPrice());
-            changed = true;
-        }
-
-        if (dto.getDiscount() != null && dto.getDiscount().compareTo(BigDecimal.ZERO) >= 0
-                && (product.getDiscount() == null || dto.getDiscount().compareTo(product.getDiscount()) != 0)) {
-            product.setDiscount(dto.getDiscount());
-            changed = true;
-        }
-
-        List<String> removedKeys = List.of();
-        if (dto.getImageKeys() != null) {
-            List<ImageData> old = new ArrayList<>(product.getImages());
-            List<ImageData> updated = syncImages(dto.getImageKeys(), old);
-
-            Set<String> keep = updated.stream().map(ImageData::getImageKey).collect(Collectors.toSet());
-            removedKeys = old.stream()
-                    .map(ImageData::getImageKey)
-                    .filter(k -> !keep.contains(k))
-                    .toList();
-
-            product.getImages().clear();
-            product.getImages().addAll(updated);
-            changed = true;
-        }
-
-        if (changed) {
-            product.setUpdatedAt(LocalDateTime.now());
-            productRepository.save(product);
-            deleteFromS3AfterCommit(removedKeys);
-        }
-        return toResponse(product);
     }
 
     //READ
