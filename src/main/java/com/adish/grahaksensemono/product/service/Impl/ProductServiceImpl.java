@@ -8,6 +8,7 @@ import com.adish.grahaksensemono.product.entity.ImageData;
 import com.adish.grahaksensemono.product.entity.Product;
 import com.adish.grahaksensemono.product.repository.ProductRepository;
 import com.adish.grahaksensemono.product.service.ProductService;
+import com.adish.grahaksensemono.user.service.UserService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -26,13 +27,16 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
     private final S3FileService s3FileService;
+    private UserService userService;
 
     public ProductServiceImpl(ProductRepository productRepository,
                               ProductMapper productMapper,
-                              S3FileService s3FileService) {
+                              S3FileService s3FileService,
+                              UserService userService) {
         this.productRepository = productRepository;
         this.productMapper = productMapper;
         this.s3FileService = s3FileService;
+        this.userService = userService;
     }
 
     //CREATE
@@ -196,5 +200,19 @@ public class ProductServiceImpl implements ProductService {
                 }
             }
         });
+    }
+
+    @Override
+    public boolean adminDiscountOnProduct(Long adminId, Long productId, BigDecimal discount) {
+
+        Product product = productRepository.findById(productId).orElseThrow();
+
+        if(userService.userIsAdmin(adminId) && discount.compareTo(BigDecimal.ZERO) > 0 && discount.compareTo(product.getDiscount()) < 0){
+            product.setAdminDiscount(discount);
+            productRepository.save(product);
+            return true;
+        }
+
+        return false;
     }
 }

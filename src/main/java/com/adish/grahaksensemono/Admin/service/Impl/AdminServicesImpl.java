@@ -1,9 +1,6 @@
 package com.adish.grahaksensemono.Admin.service.Impl;
 
-import com.adish.grahaksensemono.Admin.Dto.CartResponseDto;
-import com.adish.grahaksensemono.Admin.Dto.ProductResponseDto;
-import com.adish.grahaksensemono.Admin.Dto.SellerResponseDto;
-import com.adish.grahaksensemono.Admin.Dto.UserResponseDto;
+import com.adish.grahaksensemono.Admin.Dto.*;
 import com.adish.grahaksensemono.Admin.service.AdminServices;
 import com.adish.grahaksensemono.cart.service.CartService;
 import com.adish.grahaksensemono.product.service.ProductService;
@@ -71,8 +68,8 @@ public class AdminServicesImpl implements AdminServices {
     }
 
     @Override
-    public boolean adminDiscountOnProduct(long adminId) {
-        return false;
+    public boolean adminDiscountOnProduct(ProductAdminDiscountDto productAdminDiscountDto) {
+        return productService.adminDiscountOnProduct(productAdminDiscountDto.getAdminId(), productAdminDiscountDto.getProductId(), productAdminDiscountDto.getDiscount());
     }
 
     @Override

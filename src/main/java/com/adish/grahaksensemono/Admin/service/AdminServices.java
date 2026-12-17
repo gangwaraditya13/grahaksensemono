@@ -1,10 +1,7 @@
 package com.adish.grahaksensemono.Admin.service;
 
 
-import com.adish.grahaksensemono.Admin.Dto.CartResponseDto;
-import com.adish.grahaksensemono.Admin.Dto.ProductResponseDto;
-import com.adish.grahaksensemono.Admin.Dto.SellerResponseDto;
-import com.adish.grahaksensemono.Admin.Dto.UserResponseDto;
+import com.adish.grahaksensemono.Admin.Dto.*;
 
 import java.util.List;
 
@@ -25,7 +22,7 @@ public interface AdminServices {
     /// product related things
     boolean productImageUpdate();
 
-    boolean adminDiscountOnProduct(long adminId);
+    boolean adminDiscountOnProduct(ProductAdminDiscountDto productAdminDiscountDto);
 
 
     /// seller verification

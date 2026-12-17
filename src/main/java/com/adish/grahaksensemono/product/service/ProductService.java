@@ -4,6 +4,7 @@ import com.adish.grahaksensemono.product.Dto.ProductRequestDto;
 import com.adish.grahaksensemono.product.Dto.ProductResponseDto;
 import com.adish.grahaksensemono.product.Dto.UpdateProductRequestDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface ProductService {
@@ -22,4 +23,7 @@ public interface ProductService {
     //todo: add pagination letter
 
     boolean deleteProductById(Long productId);
+
+    /// admin
+    boolean adminDiscountOnProduct(Long adminId, Long productId, BigDecimal discount);
 }
