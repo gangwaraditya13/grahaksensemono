@@ -26,17 +26,17 @@ public class UserController {
         this.s3FileService = s3FileService;
     }
 
-    /// signup user
+    /// signup user duplicate on auth_authController use this if we use microservices architecture
 
-    @PostMapping("/signup")
-    public ResponseEntity<UserResponseDto> createUser(@RequestBody UserRequestDto userRequestDto){
-        UserResponseDto user = userService.createUser(userRequestDto);
-        if(user != null){
-            return new ResponseEntity<>(user, HttpStatus.CREATED);
-        }else{
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-    }
+//    @PostMapping("/signup")
+//    public ResponseEntity<UserResponseDto> createUser(@RequestBody UserRequestDto userRequestDto){
+//        UserResponseDto user = userService.createUser(userRequestDto);
+//        if(user != null){
+//            return new ResponseEntity<>(user, HttpStatus.CREATED);
+//        }else{
+//            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+//        }
+//    }
 
     @PutMapping("/update")
     public ResponseEntity<UserResponseDto> updateUser(@RequestBody UpdateUserRequestDto updateUserRequestDto){

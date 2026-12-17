@@ -27,6 +27,8 @@ public class Seller {
 
     private boolean status;
 
+    private boolean verify;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
