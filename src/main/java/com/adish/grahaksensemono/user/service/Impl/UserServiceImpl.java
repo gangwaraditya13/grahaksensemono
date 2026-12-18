@@ -268,4 +268,15 @@ public class UserServiceImpl implements UserService {
 
         return false;
     }
+
+    @Override
+    public boolean makeAdmin(long adminId, long userId) {
+        if(userIsAdmin(adminId)) {
+            User userByUserId = getUserByUserId(userId);
+            userByUserId.getRoles().add(Role.ADMIN);
+            userRepository.save(userByUserId);
+            return true;
+        }
+        return false;
+    }
 }

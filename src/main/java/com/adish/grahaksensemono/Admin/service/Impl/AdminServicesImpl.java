@@ -84,6 +84,6 @@ public class AdminServicesImpl implements AdminServices {
 
     @Override
     public boolean makeAdmin(long adminId, long userId) {
-        return false;
+        return userService.makeAdmin(adminId, userId);
     }
 }

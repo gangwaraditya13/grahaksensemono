@@ -38,4 +38,6 @@ public interface UserService {
     boolean statusUpdateUser(long adminId, long userId);
 
     boolean userIsAdmin(long adminId);
+
+    boolean makeAdmin(long adminId, long userId);
 }
