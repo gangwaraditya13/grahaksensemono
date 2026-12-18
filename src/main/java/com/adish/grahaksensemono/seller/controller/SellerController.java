@@ -58,7 +58,7 @@ public class SellerController {
         return new ResponseEntity<>(allSellers, HttpStatus.OK);
     }
 
-    @PostMapping
+    @PostMapping("/delete")
     public ResponseEntity<?> deleteSeller(@RequestBody SellerDeleteRequestDto deleteRequestDto){
         boolean deleteSellerById = sellerService.deleteSellerById(deleteRequestDto);
 
