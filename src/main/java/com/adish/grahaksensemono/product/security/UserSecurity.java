@@ -8,11 +8,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 @Component
-public class userSecurity {
+public class UserSecurity {
     private SellerService sellerService;
     private UserService userService;
 
-    public userSecurity(SellerService sellerService, UserService userService) {
+    public UserSecurity(SellerService sellerService, UserService userService) {
         this.sellerService = sellerService;
         this.userService = userService;
     }
