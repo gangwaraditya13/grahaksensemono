@@ -18,7 +18,7 @@ import java.time.Duration;
 @Configuration
 public class CachingConfig {
 
-    @Value("${redis.default.cache.ttl}")
+    @Value("${radis.default.Cache.TTL}")
     private int defaultCacheTTL;
 
     @Bean
