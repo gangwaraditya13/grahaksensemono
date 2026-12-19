@@ -34,6 +34,8 @@ public class Product implements Serializable {
 
     private BigDecimal adminDiscount;
 
+    private Long stock;
+
     @ElementCollection
     @CollectionTable(name = "product_images", joinColumns = @JoinColumn(name = "product_id"))
     private List<ImageData> images = new ArrayList<>();

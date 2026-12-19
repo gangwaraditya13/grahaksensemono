@@ -7,6 +7,7 @@ import com.adish.grahaksensemono.cart.Mapper.CartMapper;
 import com.adish.grahaksensemono.cart.entity.Cart;
 import com.adish.grahaksensemono.cart.repository.CartRepository;
 import com.adish.grahaksensemono.cart.service.CartService;
+import com.adish.grahaksensemono.product.service.ProductService;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
@@ -21,11 +22,14 @@ public class CartServiceImpl implements CartService {
 
     private CartRepository cartRepository;
 
+    private ProductService productService;
+
     private CartMapper cartMapper;
 
-    public CartServiceImpl(CartRepository cartRepository, CartMapper cartMapper){
+    public CartServiceImpl(CartRepository cartRepository, CartMapper cartMapper, ProductService productService){
         this.cartRepository = cartRepository;
         this.cartMapper = cartMapper;
+        this.productService = productService;
     }
 
 
@@ -34,7 +38,12 @@ public class CartServiceImpl implements CartService {
 
         try {
             //set create quantity 1
+            Long stock = productService.checkProductStock(cartRequestDto.getProductId());
+            if(stock <= 0L){
+                throw new IllegalArgumentException("product Id Number"+cartRequestDto.getProductId()+"Out of stock now");
+            }
             Cart cart = cartMapper.cartRequestDtoToCart(cartRequestDto);
+            cart.setQuantity(1);
             Cart save = cartRepository.save(cart);
             CartResponseDto cartRequestDto1 = cartMapper.cartToCartResponcetDto(save);
             return cartRequestDto1;
@@ -52,10 +61,10 @@ public class CartServiceImpl implements CartService {
 
         if(cartCheck){
             Cart cart = cartRepository.findById(cartRequestDto.getId()).orElseThrow();
-            //update the logic according to stock of product
-            if(cartRequestDto.getQuantity() != 0
-                    && !(cartRequestDto.getQuantity() < 0)
-                    && cartRequestDto.getQuantity() != cart.getQuantity()){
+            if(cartRequestDto.getQuantity() != null
+                    && cartRequestDto.getQuantity() > 0
+                    && !cartRequestDto.getQuantity().equals(cart.getQuantity())
+                    && cartRequestDto.getQuantity().longValue() >= productService.checkProductStock(cart.getProductId()).longValue()){
                 cart.setQuantity(cartRequestDto.getQuantity());
                 update=true;
             }

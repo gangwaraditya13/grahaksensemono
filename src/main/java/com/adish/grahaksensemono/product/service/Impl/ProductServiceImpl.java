@@ -87,6 +87,11 @@ public class ProductServiceImpl implements ProductService {
                 changed = true;
             }
 
+            if(dto.getStock() != null && dto.getStock() > 0L){
+                product.setStock(dto.getStock());
+                changed = true;
+            }
+
             List<String> removedKeys = List.of();
             if (dto.getImageKeys() != null) {
                 List<ImageData> old = new ArrayList<>(product.getImages());
@@ -220,5 +225,11 @@ public class ProductServiceImpl implements ProductService {
         }
 
         return false;
+    }
+
+    @Override
+    public Long checkProductStock(Long productId) {
+        Product product = productRepository.findById(productId).orElse(null);
+        return product != null ? product.getStock() : 0L;
     }
 }

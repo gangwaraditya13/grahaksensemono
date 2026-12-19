@@ -26,4 +26,6 @@ public interface ProductService {
 
     /// admin
     boolean adminDiscountOnProduct(Long adminId, Long productId, BigDecimal discount);
+
+    Long checkProductStock(Long productId);
 }

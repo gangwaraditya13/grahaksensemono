@@ -22,6 +22,7 @@ public class ProductResponseDto {
     private BigDecimal price;
     private BigDecimal discount;
     private BigDecimal adminDiscount;
+    private Long stock;
     private List<String> imageUrls;      // built from keys via CloudFront
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

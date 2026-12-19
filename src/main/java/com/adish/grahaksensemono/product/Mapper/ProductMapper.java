@@ -19,6 +19,7 @@ public class ProductMapper {
                 dto.getProductDescription() == null ? null : dto.getProductDescription().trim());
         product.setDiscount(dto.getDiscount());
         product.setPrice(dto.getPrice());
+        product.setStock(dto.getStock());
         product.setSellerId(dto.getSellerId());
         product.setCreatedAt(LocalDateTime.now());
         // images are NOT mapped here: the service verifies the keys in S3 and sets them
@@ -36,6 +37,7 @@ public class ProductMapper {
         dto.setDiscount(product.getDiscount());
         dto.setAdminDiscount(product.getAdminDiscount());
         dto.setSellerId(product.getSellerId());
+        dto.setStock(product.getStock());
         dto.setCreatedAt(product.getCreatedAt());
         dto.setUpdatedAt(product.getUpdatedAt());
         dto.setImageUrls(new ArrayList<>());   // the service fills this with CloudFront URLs
