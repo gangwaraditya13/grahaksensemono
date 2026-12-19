@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateSellerDto {
+    private Long SellerId;
     private String companyName;
     private String businessAddress;
     private String businessPhone;

@@ -50,9 +50,9 @@ public class CartController {
         }
     }
 
-    @DeleteMapping("/{cartId}")
-    public ResponseEntity<?> deleteCart(@PathVariable("cartId") Long cartId){
-        boolean deleted = cartService.deleteCartById(cartId);
+    @DeleteMapping("/{cartId}/{userId}")
+    public ResponseEntity<?> deleteCart(@PathVariable("cartId") Long cartId, @PathVariable("userId") Long userId){
+        boolean deleted = cartService.deleteCartById(cartId, userId);
 
         if(deleted){
             return new ResponseEntity<>(HttpStatus.OK);

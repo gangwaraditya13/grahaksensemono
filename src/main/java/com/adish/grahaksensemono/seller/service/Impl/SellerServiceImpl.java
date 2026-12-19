@@ -12,6 +12,9 @@ import com.adish.grahaksensemono.seller.repository.SellerRepository;
 import com.adish.grahaksensemono.seller.service.SellerService;
 import com.adish.grahaksensemono.user.entity.User;
 import com.adish.grahaksensemono.user.service.UserService;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -53,6 +56,7 @@ public class SellerServiceImpl implements SellerService {
     }
 
     @Override
+    @CachePut(value = "seller", key = "#updateSellerDto.sellerId")
     public SellerResponseDto updateSeller(UpdateSellerDto updateSellerDto) {
         try {
             Seller seller = sellerRepository.findByCompanyName(updateSellerDto.getCompanyName()).orElseThrow();
@@ -90,9 +94,22 @@ public class SellerServiceImpl implements SellerService {
     }
 
     @Override
-    public SellerResponseDto getSellerByUserId(Long UserId) {
+    public SellerResponseDto getSellerByUserId(Long userId) {
         try {
-            Seller seller = sellerRepository.findByUserId(UserId).orElseThrow();
+            Seller seller = sellerRepository.findByUserId(userId).orElseThrow();
+            SellerResponseDto sellerResponseDto = sellerMapper.sellerToSellerResponseDto(seller);
+            return sellerResponseDto;
+        } catch (Exception e) {
+
+            return null;
+        }
+    }
+
+    @Override
+    @Cacheable(value = "seller", key = "#sellerId")
+    public SellerResponseDto getSellerById(Long sellerId) {
+        try {
+            Seller seller = sellerRepository.findById(sellerId).orElseThrow();
             SellerResponseDto sellerResponseDto = sellerMapper.sellerToSellerResponseDto(seller);
             return sellerResponseDto;
         } catch (Exception e) {
@@ -111,14 +128,15 @@ public class SellerServiceImpl implements SellerService {
 
     @Transactional
     @Override
+    @CacheEvict(value = "seller", key = "#deleteRequestDto.sellerId")
     public boolean deleteSellerById(SellerDeleteRequestDto deleteRequestDto) {
-        if(sellerRepository.existsById(deleteRequestDto.getUserId())){
+        if(sellerRepository.existsById(deleteRequestDto.getSellerId())){
             try {
                 User userByUserId = userService.getUserByUserId(deleteRequestDto.getUserId());
                 if(passwordEncoder.matches(deleteRequestDto.getPassword(), userByUserId.getPassword())) {
                     List<ProductResponseDto> productById = productService.getAllProductByUserId(deleteRequestDto.getUserId());
                     productById.forEach(productResponseDto -> productService.deleteProductById(productResponseDto.getId()));
-                    sellerRepository.deleteById(deleteRequestDto.getUserId());
+                    sellerRepository.deleteById(deleteRequestDto.getSellerId());
                     userService.demoteSeller(deleteRequestDto.getUserId());
                     return true;
                 }else{

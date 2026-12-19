@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateCartRequestDto {
+    private Long userId;
     private Long id;
     private Integer quantity;
     private BigDecimal priceSnapshot;

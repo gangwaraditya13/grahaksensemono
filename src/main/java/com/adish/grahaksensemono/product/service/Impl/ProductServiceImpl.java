@@ -9,6 +9,9 @@ import com.adish.grahaksensemono.product.entity.Product;
 import com.adish.grahaksensemono.product.repository.ProductRepository;
 import com.adish.grahaksensemono.product.service.ProductService;
 import com.adish.grahaksensemono.user.service.UserService;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -52,8 +55,9 @@ public class ProductServiceImpl implements ProductService {
     //UPDATE
     @Transactional
     @Override
+    @CachePut(value = "product", key = "#dto.productId")
     public ProductResponseDto updateProduct(UpdateProductRequestDto dto) {
-        Product product = productRepository.findById(dto.getId()).orElse(null);
+        Product product = productRepository.findById(dto.getProductId()).orElse(null);
         if (product == null) return null;
         if(product.getSellerId().equals(dto.getSellerId())){
 
@@ -114,6 +118,7 @@ public class ProductServiceImpl implements ProductService {
     //READ
     @Transactional(readOnly = true)
     @Override
+    @Cacheable(value = "product", key = "#productId")
     public ProductResponseDto getProductById(Long productId) {
         return productRepository.findById(productId).map(this::toResponse).orElse(null);
     }
@@ -134,6 +139,7 @@ public class ProductServiceImpl implements ProductService {
     //DELETE
     @Transactional
     @Override
+    @CacheEvict(value = "product", key = "#productId")
     public boolean deleteProductById(Long productId) {
         Product product = productRepository.findById(productId).orElse(null);
         if (product == null) return false;

@@ -13,7 +13,7 @@ public interface SellerService{
 
     SellerResponseDto updateSeller(UpdateSellerDto updateSellerDto);
 
-    SellerResponseDto getSellerByUserId(Long UserId);
+    SellerResponseDto getSellerById(Long sellerId);
 
     List<SellerResponseDto> getAllSellers();
 
@@ -25,4 +25,5 @@ public interface SellerService{
     /// seller block / unblock
     boolean statusUpdateSeller(long adminId, long userSellerId);
 
+    SellerResponseDto getSellerByUserId(Long userId);
 }

@@ -9,5 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class SellerDeleteRequestDto {
     private Long userId;
+    private Long sellerId;
     private String password;
 }

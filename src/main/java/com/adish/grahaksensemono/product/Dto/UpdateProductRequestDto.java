@@ -11,7 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateProductRequestDto {
-    private Long id;
+    private Long productId;
     private Long sellerId;
     private String productName;
     private String productDescription;

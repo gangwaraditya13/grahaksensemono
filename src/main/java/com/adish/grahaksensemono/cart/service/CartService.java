@@ -16,6 +16,6 @@ public interface CartService {
 
     List<CartResponseDto> getAllCarts();
 
-    boolean deleteCartById(Long CartId);
+    boolean deleteCartById(Long cartId, Long userId);
 
 }

@@ -7,6 +7,9 @@ import com.adish.grahaksensemono.cart.Mapper.CartMapper;
 import com.adish.grahaksensemono.cart.entity.Cart;
 import com.adish.grahaksensemono.cart.repository.CartRepository;
 import com.adish.grahaksensemono.cart.service.CartService;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -30,6 +33,7 @@ public class CartServiceImpl implements CartService {
     public CartResponseDto createCart(CartRequestDto cartRequestDto) {
 
         try {
+            //set create quantity 1
             Cart cart = cartMapper.cartRequestDtoToCart(cartRequestDto);
             Cart save = cartRepository.save(cart);
             CartResponseDto cartRequestDto1 = cartMapper.cartToCartResponcetDto(save);
@@ -40,6 +44,7 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
+    @CachePut(value = "cart", key = "#cartRequestDto.userId")
     public CartResponseDto updateCart(UpdateCartRequestDto cartRequestDto) {
         boolean update=false;
 
@@ -47,7 +52,7 @@ public class CartServiceImpl implements CartService {
 
         if(cartCheck){
             Cart cart = cartRepository.findById(cartRequestDto.getId()).orElseThrow();
-
+            //update the logic according to stock of product
             if(cartRequestDto.getQuantity() != 0
                     && !(cartRequestDto.getQuantity() < 0)
                     && cartRequestDto.getQuantity() != cart.getQuantity()){
@@ -73,6 +78,7 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
+    @Cacheable(value = "cart", key = "#userId")
     public List<CartResponseDto> getCartByUserId(Long userId) {
 
         List<Cart> byUserId = cartRepository.findByUserId(userId);
@@ -90,7 +96,8 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
-    public boolean deleteCartById(Long cartId) {
+    @CacheEvict(value = "cart", key = "#userId")
+    public boolean deleteCartById(Long cartId, Long userId) {
         if(cartRepository.existsById(cartId)){
             cartRepository.deleteById(cartId);
             return true;

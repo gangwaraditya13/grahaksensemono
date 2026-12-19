@@ -5,6 +5,9 @@ import com.adish.grahaksensemono.seller.Dto.SellerRequestDto;
 import com.adish.grahaksensemono.seller.Dto.SellerResponseDto;
 import com.adish.grahaksensemono.seller.Dto.UpdateSellerDto;
 import com.adish.grahaksensemono.seller.service.SellerService;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,9 +44,9 @@ public class SellerController {
         }
     }
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<SellerResponseDto> getSellerByUserId(@PathVariable Long userId){
-        SellerResponseDto sellerByUserId = sellerService.getSellerByUserId(userId);
+    @GetMapping("/{sellerId}")
+    public ResponseEntity<SellerResponseDto> getSellerByUserId(@PathVariable Long sellerId){
+        SellerResponseDto sellerByUserId = sellerService.getSellerById(sellerId);
         if(sellerByUserId != null){
             return new ResponseEntity<>(sellerByUserId, HttpStatus.OK);
         }else{

@@ -16,6 +16,9 @@ import com.adish.grahaksensemono.user.repository.OtpRepository;
 import com.adish.grahaksensemono.user.repository.UserRepository;
 import com.adish.grahaksensemono.user.service.EmailService;
 import com.adish.grahaksensemono.user.service.UserService;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -66,6 +69,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @CachePut(value = "user", key = "#userRequestDto.userName")
     public UserResponseDto updateUser(UpdateUserRequestDto userRequestDto) {
         try {
             User user = userRepository.findByuserName(userRequestDto.getUserName()).orElseThrow();
@@ -78,12 +82,12 @@ public class UserServiceImpl implements UserService {
                 change = true;
             }
 
-            if(userRequestDto.getUserName() != null
-                    && !userRequestDto.getUserName().trim().isEmpty()
-                    && !userRequestDto.getUserName().trim().equals(user.getUserName())){
-                user.setUserName(userRequestDto.getUserName());
-                change = true;
-            }
+//            if(userRequestDto.getUserName() != null
+//                    && !userRequestDto.getUserName().trim().isEmpty()
+//                    && !userRequestDto.getUserName().trim().equals(user.getUserName())){
+//                user.setUserName(userRequestDto.getUserName());
+//                change = true;
+//            }
 
             if(userRequestDto.getEmail() != null
                     && !userRequestDto.getEmail().trim().isEmpty()
@@ -128,6 +132,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Cacheable(value = "user", key = "#userName")
     public UserResponseDto getUserByUserName(String userName) {
         if(userRepository.existsByuserName(userName)){
             User user = userRepository.findByuserName(userName).orElseThrow();
@@ -138,6 +143,7 @@ public class UserServiceImpl implements UserService {
 
     @Transactional
     @Override
+    @CacheEvict(value = "user", key = "#deleteRequestDto.userName")
     public boolean userDeleteById(UserDeleteRequestDto deleteRequestDto) {
         try {
             if(userRepository.existsById(deleteRequestDto.getUserId())){
